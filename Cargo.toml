@@ -1,0 +1,19 @@
+[package]
+name = "embassy-infinite-futures"
+version = "1.0.0"
+edition = "2024"
+description = "Generate no_std no-alloc future combinators (like select) for arbitrary numbers of futures"
+license = "Apache-2.0/MIT"
+authors = ["Andre Braga Reis <andre@brg.rs>"]
+repository = "https://github.com/abreis/embassy-infinite-futures"
+documentation = "https://docs.rs/embassy-infinite-futures"
+categories = ["embedded", "no-std", "concurrency", "asynchronous"]
+readme = "README.md"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn =  "2"
