@@ -8,7 +8,7 @@ pub fn generate_select(input: TokenStream) -> TokenStream {
     let n = n_literal.base10_parse::<usize>().unwrap();
 
     let select_name = format_ident!("select{}", n);
-    let enum_name = format_ident!("Either{}", n);
+    let enum_name = format_ident!("Either");
     let struct_name = format_ident!("Select{}", n);
 
     let generics: Vec<_> = (1..=n).map(|i| format_ident!("T{}", i)).collect();

@@ -14,7 +14,7 @@ use core::task::{Context, Poll};
 
 /// Result for [`select2`].
 #[derive(Debug, Clone)]
-pub enum Either2<T1, T2> {
+pub enum Either<T1, T2> {
     Future1(T1),
     Future2(T2),
 }
@@ -41,19 +41,19 @@ where
     T1: Future,
     T2: Future,
 {
-    type Output = Either2<T1::Output, T2::Output>;
+    type Output = Either<T1::Output, T2::Output>;
 
     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         let this = unsafe { self.get_unchecked_mut() };
 
         let fut1 = unsafe { Pin::new_unchecked(&mut this.fut1) };
         if let Poll::Ready(x) = fut1.poll(cx) {
-            return Poll::Ready(Either2::Future1(x));
+            return Poll::Ready(Either::Future1(x));
         }
 
         let fut2 = unsafe { Pin::new_unchecked(&mut this.fut2) };
         if let Poll::Ready(x) = fut2.poll(cx) {
-            return Poll::Ready(Either2::Future2(x));
+            return Poll::Ready(Either::Future2(x));
         }
 
         Poll::Pending

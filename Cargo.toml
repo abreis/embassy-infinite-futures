@@ -1,6 +1,6 @@
 [package]
 name = "embassy-infinite-futures"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2024"
 description = "Generate no_std no-alloc future combinators (like select) for arbitrary numbers of futures"
 license = "Apache-2.0/MIT"
